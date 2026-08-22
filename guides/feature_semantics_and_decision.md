@@ -42,9 +42,13 @@ For purpose-specific triggers and similar abstractions, evaluate concrete conseq
 
 ## 13. Make the decision
 
-Recommend **upgrade now** only when the immediate benefit outweighs day-zero production risk.
+Make the recommendation from the release phase established in step 1. Do not use a `.0` risk test for a later patch.
 
-Recommend **wait for `.1`** when:
+### `.0`: early-release policy
+
+Recommend **upgrade now** only when a material, owner-relevant benefit outweighs early-release production uncertainty.
+
+Recommend **wait for the first patch** when:
 
 - Benefits are useful but not urgent
 - Installed integrations have meaningful migrations
@@ -52,7 +56,18 @@ Recommend **wait for `.1`** when:
 - Officially confirmed or corroborated regressions affect the installation
 - The release is primarily feature-oriented
 
-A later patch may be recommended when confirmed regressions affect installed integrations.
+### `.1` and later: established-patch policy
+
+Recommend **upgrade now** when the review has found all of the following:
+
+- No applicable backward-incompatible change or migration that is unprepared or unsafe
+- No confirmed relevant regression affecting the installation
+- No unresolved material compatibility uncertainty within the review-depth scope that was triggered for this release
+- Normal pre-upgrade backup and validation readiness can be met
+
+Resolved regressions and accumulated patch fixes increase confidence, but a later patch does not need to supply a separate compelling feature, security fix, or operational pain-point remedy.
+
+Recommend **wait longer** only for a concrete installation-specific blocker or material unresolved uncertainty. State the blocker, the version or evidence that would clear it when known, and the next review point. Do not recommend waiting merely because the benefit is neutral or because the target is a later patch.
 
 ## Standards for this stage
 
@@ -60,3 +75,4 @@ A later patch may be recommended when confirmed regressions affect installed int
 - Verify whether new trigger types are supported in automations, scripts, blueprints, and trigger-based template entities.
 - Treat Labs features as watchlist items unless they change production behavior, create migration pressure, or directly solve a current architectural problem — the same maturity test from step 12, applied consistently rather than re-litigated per feature.
 - Translate new abstractions into specific effects on helpers, groups, YAML scope, maintenance, and failure behavior.
+- For a `.1` or later patch, distinguish a completed applicable check with no finding from an unperformed check. A relevant unperformed compatibility check can be material uncertainty; neutral findings after a completed review are not a reason to defer.

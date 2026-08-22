@@ -25,9 +25,9 @@ Confirm:
 
 Do not describe a release as "just released" without checking the date.
 
-## 2. Find immediate-upgrade value
+## 2. Evaluate value for the release phase
 
-Identify only changes that materially justify day-zero adoption, such as:
+For a `.0`, identify only changes that materially justify day-zero adoption, such as:
 
 - Security fixes
 - Data-loss or reliability fixes
@@ -38,6 +38,8 @@ Identify only changes that materially justify day-zero adoption, such as:
 - Removal of an existing operational pain point
 
 Do not treat cosmetic UI changes or broad feature lists as compelling by default.
+
+For a `.1` or later patch, record whether the patch resolves an applicable regression or adds another owner-relevant benefit, but do not require one to recommend the upgrade. The decision for a later patch turns on whether the completed review identifies a concrete reason to remain behind.
 
 ## Standards for this stage
 

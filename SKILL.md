@@ -9,9 +9,9 @@ description: >
 
 # Home Assistant Monthly Release Review
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 **Maintainer:** Rob  
-**Date:** 20260805
+**Date:** 20260822
 
 ## Purpose
 
@@ -19,8 +19,8 @@ Perform a production-oriented review of a newly released Home Assistant monthly 
 
 The review must answer:
 
-1. Is there a compelling reason to upgrade immediately?
-2. Is waiting for `.1` the safer recommendation?
+1. Given this release phase, should the installation upgrade now or remain on its current version?
+2. For a `.0`, is there a compelling reason to accept early-release uncertainty? For a `.1` or later patch, is there a concrete reason to remain behind?
 3. Which backward-incompatible changes or migrations could affect this installation?
 4. Will dashboards, automations, templates, scripts, helpers, and entity references migrate automatically or require manual work?
 5. Are notable new automation features genuinely new primitives or wrappers around existing behavior?
@@ -101,7 +101,7 @@ Produce the Review Record for every review regardless of whether Expanded Output
 
 Default output is the Executive Summary:
 
-- **Recommendation:** upgrade now, wait for `.1`, or wait longer, with one sentence of reasoning.
+- **Recommendation:** upgrade now, wait for the first patch, or wait longer, with one sentence of reasoning. Name the specific patch or blocker when waiting.
 - **Most important benefit:** only the strongest owner-relevant reason to upgrade.
 - **Most important risk:** integration/configuration impact and the exact pre-upgrade check.
 - **Feature semantics:** include only when a notable feature's underlying behavior or artifact scope is not obvious.
@@ -158,16 +158,16 @@ When testing identifies required changes, hand the implementation to the Home As
 
 Global rules that apply across every stage. Stage-specific standards live at the bottom of each guide file.
 
-- Prefer stability over day-zero adoption, per the Risk posture in `INSTALLATION_PROFILE.md` — the cost of a bad upgrade (a broken automation at 2am) is asymmetric with the cost of waiting a few days, so ties go to waiting.
+- Apply risk posture by release phase. For a `.0`, early-release uncertainty favors waiting for the first patch unless a material benefit justifies immediate adoption. For a `.1` or later patch, upgrade when the completed review finds no installation-specific blocker or unresolved material uncertainty; continued waiting requires a concrete reason.
 - Cite every release-specific, backward-incompatible-change, deprecation, version-requirement, or regression claim — an unsourced claim can't be re-verified later when the same question comes up next month, and compounds if it turns out wrong.
 - Use "backward-incompatible changes" as the canonical term.
 - Use exact dates and versions.
-- Don't recommend upgrading on version-existence alone — a new version needs its own stated benefit or risk finding to justify moving now versus waiting, and similar situations that match this intent (e.g., recommending an integration migration just because a UI option now exists) get the same treatment.
+- For a `.0`, do not recommend upgrading on version existence alone; it needs a material, owner-relevant benefit that outweighs early-release uncertainty. For a `.1` or later patch, successful review evidence is itself sufficient: no applicable backward-incompatible change requiring action, no relevant known regression, and no unresolved compatibility concern in the review's triggered scope. Do not treat a release-note silence as a compatibility confirmation for a custom/HACS component that the review-depth gate put in scope.
 
 ## Conversation Command
 
 A suitable recurring request is:
 
-> Review Home Assistant {VERSION} for my system. Tell me whether to upgrade now or wait for `.1`, identify the strongest relevant benefits and risks, test backward-incompatible changes at the depth the release actually warrants against my maintained inventory (core-documented, custom/HACS, frontend resources, infrastructure dependencies), assess community regression signals, identify YAML→UI opportunities, explain the architectural meaning and scope of notable features, define the pre-migration and post-migration test delta, reassess the deprecation horizon, and summarize the 2–3 things that matter most. Hand any required YAML implementation to the co-creation skill.
+> Review Home Assistant {VERSION} for my system. Apply the release-phase decision policy: for `.0`, decide whether any material benefit justifies early-release uncertainty; for `.1+`, recommend upgrading unless a concrete installation-specific blocker or unresolved material uncertainty remains. Identify the strongest relevant benefits and risks, test backward-incompatible changes at the depth the release actually warrants against my maintained inventory (core-documented, custom/HACS, frontend resources, infrastructure dependencies), assess community regression signals, identify YAML→UI opportunities, explain the architectural meaning and scope of notable features, define the pre-migration and post-migration test delta, reassess the deprecation horizon, and summarize the 2–3 things that matter most. Hand any required YAML implementation to the co-creation skill.
 
 The owner may append newly installed integrations or sensitive configuration areas. Update the Known Installation Inventory in `INSTALLATION_PROFILE.md` when explicitly instructed.
